@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/02-radon/index.html",
       "/01-neural-network/index.html"
     ]
   }

@@ -4,7 +4,27 @@
     "href": "index.html",
     "title": "INSY",
     "section": "",
-    "text": "Diese Seite sammelt Aufgaben aus dem Fach Informationssysteme (INSY). Jede Aufgabe entsteht im Team, oft mit wechselnden Partnern; wer mitgearbeitet hat, steht bei der jeweiligen Aufgabe.\nDer Code zu allen Aufgaben liegt auf GitHub.\n\n\n\n\n\n\n   \n    \n    \n      Sortieren nach\n      Voreinstellung\n      \n        Datum - Datum (aufsteigend)\n      \n      \n        Datum - Neueste\n      \n      \n        Aufgabe\n      \n      \n        Partner\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nAufgabe\n\n\n\nPartner\n\n\n\nDatum\n\n\n\nThemen\n\n\n\n\n\n\n\n\nNeural Network from Scratch\n\n\nSamuel Hager, Jonas Wolfbauer\n\n\n2026-10-13\n\n\npython, csharp, c, tensorflow, neural-network\n\n\n\n\n\n\nKeine Treffer"
+    "text": "Diese Seite sammelt Aufgaben aus dem Fach Informationssysteme (INSY). Jede Aufgabe entsteht im Team, oft mit wechselnden Partnern; wer mitgearbeitet hat, steht bei der jeweiligen Aufgabe.\nDer Code zu allen Aufgaben liegt auf GitHub.\n\n\n\n\n\n\n   \n    \n    \n      Sortieren nach\n      Voreinstellung\n      \n        Datum - Datum (aufsteigend)\n      \n      \n        Datum - Neueste\n      \n      \n        Aufgabe\n      \n      \n        Partner\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\nAufgabe\n\n\n\nPartner\n\n\n\nDatum\n\n\n\nThemen\n\n\n\n\n\n\n\n\n02 Radon-Analyse\n\n\nSamuel Hager, Jonas Wolfbauer\n\n\n2026-11-17\n\n\nradon, python, quarto, plotly\n\n\n\n\n\n\nNeural Network from Scratch\n\n\nSamuel Hager, Jonas Wolfbauer\n\n\n2026-10-13\n\n\npython, csharp, c, tensorflow, neural-network\n\n\n\n\n\n\nKeine Treffer"
+  },
+  {
+    "objectID": "02-radon/auswertung.html",
+    "href": "02-radon/auswertung.html",
+    "title": "Auswertung",
+    "section": "",
+    "text": "Der Report ist eine eigene kleine Website mit sechs Seiten: Überblick, Daten, Räume, Umwelt, Phasen und Risiko. Alle Diagramme sind interaktiv — der Mauszeiger zeigt genaue Werte, im Verlauf lässt sich der Raum wählen und ein Zeitraum vergrößern.\nReport in eigenem Tab öffnen",
+    "crumbs": [
+      "Auswertung"
+    ]
+  },
+  {
+    "objectID": "02-radon/auswertung.html#wie-der-report-entsteht",
+    "href": "02-radon/auswertung.html#wie-der-report-entsteht",
+    "title": "Auswertung",
+    "section": "Wie der Report entsteht",
+    "text": "Wie der Report entsteht\n\nDas Python-Paket radon_analysis lädt den Export, bereinigt ihn, erkennt die Phasen und rechnet alle Kennzahlen, Tests und Modelle.\nJede Report-Seite (.qmd) ruft nur Funktionen aus dem Paket auf; Zahlen im Text sind Ausdrücke, die beim Rendern berechnet werden.\nQuarto rendert den Report mit der Python-Umgebung der Aufgabe; Ergebnisse werden eingefroren und nur bei Änderungen neu berechnet. Der Website-Build bindet das Ergebnis als auswertung/ ein.",
+    "crumbs": [
+      "Auswertung"
+    ]
   },
   {
     "objectID": "01-neural-network/theorie.html",
@@ -474,6 +494,56 @@
     "text": "Wie die Seite entsteht\nflowchart LR\n    T[\"python -m neural_network visualize\"] --&gt; F[\"fit() mit on_epoch&lt;br&gt;3 Szenarien\"]\n    F --&gt; S[\"Schnappschüsse&lt;br&gt;Gewichte, Aktivierungen, Kosten\"]\n    S --&gt; J[\"JSON\"]\n    J --&gt; H[\"template.html&lt;br&gt;HTML, CSS, JavaScript\"]\n    H --&gt; I[\"visualization/index.html\"]\n\npython -m neural_network visualize trainiert alle drei Szenarien mit der Python-Version (rund 20 Sekunden) und schreibt die Seite nach visualization/index.html.\nWährend des Trainings ruft fit nach jeder Epoche die Funktion on_epoch auf. An ausgewählten Epochen wird ein Schnappschuss gespeichert: alle Gewichte und Biases, die Aktivierungen jedes Neurons für jedes Sample, die mittleren Kosten und beim XOR zusätzlich das Raster der Entscheidungsfläche. Die Aktivierungen kosten nichts extra, weil sich jedes Neuron seinen letzten Output für die Backpropagation ohnehin merkt.\nDie Zeitpunkte sind logarithmisch verteilt: 79 Schnappschüsse, am Anfang dicht, später weit auseinander, weil sich das Netz am Anfang am stärksten ändert. Die Kostenkurve hat 227 Punkte, ebenfalls logarithmisch verteilt.\nGewichte werden auf 4, Aktivierungen auf 3 Nachkommastellen gerundet; die fertige Seite ist so etwa 900 KB groß.\nDie Daten werden als JSON in template.html eingesetzt. Die Seite zeichnet Netz und Kostenkurve als SVG und die Entscheidungsfläche als Canvas, hell oder dunkel nach Systemeinstellung.\nDie Seite rechnet selbst nichts. Jeder angezeigte Wert stammt aus dem echten Training; was man sieht, ist genau das Netz aus der Implementierung.\n\nBeim Veröffentlichen kopiert der Website-Build die Seite als visualisierung/ mit. Ändert sich das Netz oder das Training, muss sie vorher neu erzeugt werden. Die C#-Version hat keine eigene Visualisierung; sie dient dem Nachvollziehen im Debugger.",
     "crumbs": [
       "Visualisierung"
+    ]
+  },
+  {
+    "objectID": "02-radon/index.html",
+    "href": "02-radon/index.html",
+    "title": "02 Radon-Analyse",
+    "section": "",
+    "text": "Ein Radon-Datensatz (Bq/m³) aus einem Einfamilienhaus im Innviertel wird ausgewertet. Sieben Sensoren messen vom Keller bis ins Obergeschoss, dazu Raumklima (CO₂, Temperatur, Feuchte) und Wetter. Im Messzeitraum gab es drei Lüftungszustände: Normalbetrieb mit manuellem Durchzug, eine Urlaubswoche mit geschlossenen Fenstern und die Inbetriebnahme einer kontrollierten Wohnraumlüftung (KWL).\nGefragt sind:\n\nRaum- und Umweltanalyse — Räume und Geschosse vergleichen, Einflüsse wie Luftdruck oder Wetter einbeziehen.\nInterventions- und Phasenanalyse — Normalbetrieb, Urlaub und KWL-Betrieb gegenüberstellen.\nRisikoklassifizierung — Schwellen bei 100 und 300 Bq/m³ als Ampel, interaktiv hervorgehoben.\n\nUmgesetzt als Python-Paket (pandas, statsmodels, scipy, Plotly) und interaktiver Quarto-Report.",
+    "crumbs": [
+      "02 Radon-Analyse"
+    ]
+  },
+  {
+    "objectID": "02-radon/index.html#aufgabe",
+    "href": "02-radon/index.html#aufgabe",
+    "title": "02 Radon-Analyse",
+    "section": "",
+    "text": "Ein Radon-Datensatz (Bq/m³) aus einem Einfamilienhaus im Innviertel wird ausgewertet. Sieben Sensoren messen vom Keller bis ins Obergeschoss, dazu Raumklima (CO₂, Temperatur, Feuchte) und Wetter. Im Messzeitraum gab es drei Lüftungszustände: Normalbetrieb mit manuellem Durchzug, eine Urlaubswoche mit geschlossenen Fenstern und die Inbetriebnahme einer kontrollierten Wohnraumlüftung (KWL).\nGefragt sind:\n\nRaum- und Umweltanalyse — Räume und Geschosse vergleichen, Einflüsse wie Luftdruck oder Wetter einbeziehen.\nInterventions- und Phasenanalyse — Normalbetrieb, Urlaub und KWL-Betrieb gegenüberstellen.\nRisikoklassifizierung — Schwellen bei 100 und 300 Bq/m³ als Ampel, interaktiv hervorgehoben.\n\nUmgesetzt als Python-Paket (pandas, statsmodels, scipy, Plotly) und interaktiver Quarto-Report.",
+    "crumbs": [
+      "02 Radon-Analyse"
+    ]
+  },
+  {
+    "objectID": "02-radon/index.html#inhalt",
+    "href": "02-radon/index.html#inhalt",
+    "title": "02 Radon-Analyse",
+    "section": "Inhalt",
+    "text": "Inhalt\n\n\n\nSeite\nWorum es geht\n\n\n\n\nAuswertung\nder interaktive Report: Überblick, Daten, Räume, Umwelt, Phasen, Risiko",
+    "crumbs": [
+      "02 Radon-Analyse"
+    ]
+  },
+  {
+    "objectID": "02-radon/index.html#vorgehen",
+    "href": "02-radon/index.html#vorgehen",
+    "title": "02 Radon-Analyse",
+    "section": "Vorgehen",
+    "text": "Vorgehen\nflowchart LR\n    C[\"CSV-Export&lt;br&gt;229 403 Messungen\"] --&gt; B[\"Bereinigung&lt;br&gt;Warm-up, Stundenmittel\"]\n    G[\"GeoSphere-Station&lt;br&gt;Niederschlag, Druck\"] --&gt; B\n    B --&gt; P[\"Phasen erkennen&lt;br&gt;CO₂, Change Point\"]\n    P --&gt; A[\"Analysen&lt;br&gt;Kennzahlen, Tests, Modelle\"]\n    A --&gt; R[\"Quarto-Report&lt;br&gt;Plotly\"]\n\nBereinigung: Messwerte direkt nach einem Geräteneustart verworfen, Stundenmittel je Raum, Wetter aus dem Export und gemessen von der GeoSphere-Station Ranshofen Braunau.\nPhasen: aus den Daten erkannt und vom Hausbesitzer bestätigt — Urlaub über das Fehlen jedes CO₂-Anstiegs, KWL-Start über einen Wechsel in Niveau und Streuung der Tageswerte.\nAnalysen: Kennzahlen je Raum, Geschoss und Phase; Tests auf Tageswerten mit Effektstärken; Regression mit autokorrelationsrobusten Fehlern; Luftwechsel aus dem Radon-Aufbau und dem CO₂-Abklingen in der Urlaubswoche.\nReport: jede Seite ruft nur Funktionen aus dem Paket auf; alle Zahlen im Text werden beim Rendern berechnet.",
+    "crumbs": [
+      "02 Radon-Analyse"
+    ]
+  },
+  {
+    "objectID": "02-radon/index.html#stand",
+    "href": "02-radon/index.html#stand",
+    "title": "02 Radon-Analyse",
+    "section": "Stand",
+    "text": "Stand\nAnalyse, Tests und Report sind fertig. Code und Daten liegen im Ordner 02-radon/ des Repos.",
+    "crumbs": [
+      "02 Radon-Analyse"
     ]
   }
 ]

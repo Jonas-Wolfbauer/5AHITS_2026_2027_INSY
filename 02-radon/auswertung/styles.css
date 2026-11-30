@@ -1,0 +1,83 @@
+/* Radon report: KPI tiles, traffic-light badges, Plotly ink in dark mode. */
+
+:root {
+  --kpi-border: rgba(11, 11, 11, 0.1);
+  --kpi-muted: #52514e;
+}
+
+body.quarto-dark {
+  --kpi-border: rgba(255, 255, 255, 0.12);
+  --kpi-muted: #c3c2b7;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 1rem 0 1.5rem;
+}
+
+.kpi-tile {
+  border: 1px solid var(--kpi-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.kpi-room {
+  font-weight: 600;
+}
+
+.kpi-floor,
+.kpi-note {
+  color: var(--kpi-muted);
+  font-size: 0.82rem;
+}
+
+.kpi-value {
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 6px;
+}
+
+.kpi-unit {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--kpi-muted);
+}
+
+.risk-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 1px 10px;
+  margin: 6px 0 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Figures are drawn with light-mode ink; in dark mode the text, grid and
+   axes are recoloured here, the data colours stay. */
+body.quarto-dark .js-plotly-plot .main-svg text {
+  fill: #e0dfda !important;
+}
+
+body.quarto-dark .js-plotly-plot .gridlayer path,
+body.quarto-dark .js-plotly-plot .zerolinelayer path {
+  stroke: #3a3a37 !important;
+}
+
+body.quarto-dark .js-plotly-plot .xaxislayer-above path,
+body.quarto-dark .js-plotly-plot .yaxislayer-above path,
+body.quarto-dark .js-plotly-plot path.xline,
+body.quarto-dark .js-plotly-plot path.yline {
+  stroke: #5a5a56 !important;
+}
+
+body.quarto-dark .js-plotly-plot .rangeslider-bg {
+  fill: transparent !important;
+}
+
+body.quarto-dark .js-plotly-plot .updatemenu-item-rect {
+  fill: #2b2b2b !important;
+}
