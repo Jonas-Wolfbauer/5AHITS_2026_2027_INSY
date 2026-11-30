@@ -11,7 +11,17 @@
     "href": "02-radon/auswertung.html",
     "title": "Auswertung",
     "section": "",
-    "text": "Der Report ist eine eigene kleine Website mit sechs Seiten: Überblick, Daten, Räume, Umwelt, Phasen und Risiko. Alle Diagramme sind interaktiv — der Mauszeiger zeigt genaue Werte, im Verlauf lässt sich der Raum wählen und ein Zeitraum vergrößern.\nReport in eigenem Tab öffnen",
+    "text": "Der Report ist eine eigene kleine Website. Die Startseite ist ein interaktives Dashboard, das den Datensatz wie ein laufendes Messsystem zeigt; dahinter erklären fünf Seiten (Daten, Räume, Umwelt, Phasen, Risiko), wie die Zahlen entstehen. Am besten in einem eigenen Tab öffnen — das Dashboard nutzt die volle Breite.\nDashboard in eigenem Tab öffnen",
+    "crumbs": [
+      "Auswertung"
+    ]
+  },
+  {
+    "objectID": "02-radon/auswertung.html#bedienung",
+    "href": "02-radon/auswertung.html#bedienung",
+    "title": "Auswertung",
+    "section": "Bedienung",
+    "text": "Bedienung\n\nZeitpunkt „jetzt“: Der Schieberegler wählt, welcher Moment als Gegenwart gilt; alles danach ist ausgeblendet. ▶ spielt die Messung ab, die Knöpfe springen zur letzten Messung, in den Urlaub oder zum KWL-Start.\nZeitfenster und Raum: 24 h, 7 Tage, 30 Tage oder alles; ein Klick auf eine Raumkachel wählt den Raum für die Detaildiagramme.\nStatus und Hinweise: Ampel nach 100 und 300 Bq/m³, Hinweise bei erhöhten oder stark steigenden Werten, hohem CO₂ und Datenlücken — jeweils für den gewählten Zeitpunkt.\nHighlights: die wichtigsten Ergebnisse der Analyse; „Zum Zeitpunkt“ springt an die passende Stelle der Messung.\nTeilen: Zeitpunkt, Raum und Fenster stehen in der Adresse, z. B. auswertung/index.html#t=2026-08-04T12&raum=Küche&fenster=168.",
     "crumbs": [
       "Auswertung"
     ]
@@ -21,7 +31,7 @@
     "href": "02-radon/auswertung.html#wie-der-report-entsteht",
     "title": "Auswertung",
     "section": "Wie der Report entsteht",
-    "text": "Wie der Report entsteht\n\nDas Python-Paket radon_analysis lädt den Export, bereinigt ihn, erkennt die Phasen und rechnet alle Kennzahlen, Tests und Modelle.\nJede Report-Seite (.qmd) ruft nur Funktionen aus dem Paket auf; Zahlen im Text sind Ausdrücke, die beim Rendern berechnet werden.\nQuarto rendert den Report mit der Python-Umgebung der Aufgabe; Ergebnisse werden eingefroren und nur bei Änderungen neu berechnet. Der Website-Build bindet das Ergebnis als auswertung/ ein.",
+    "text": "Wie der Report entsteht\n\nDas Python-Paket radon_analysis lädt den Export, bereinigt ihn, erkennt die Phasen und rechnet alle Kennzahlen, Tests und Modelle.\nDas Dashboard bekommt die Stundenwerte, Phasen und Highlights als Datenblock; ein kleines JavaScript (dashboard.js) berechnet daraus im Browser den Zustand zum gewählten Zeitpunkt. Ein Server ist nicht nötig.\nJede Analyseseite (.qmd) ruft nur Funktionen aus dem Paket auf; Zahlen im Text sind Ausdrücke, die beim Rendern berechnet werden.\nQuarto rendert den Report mit der Python-Umgebung der Aufgabe; Ergebnisse werden eingefroren und nur bei Änderungen neu berechnet. Der Website-Build bindet das Ergebnis als auswertung/ ein.",
     "crumbs": [
       "Auswertung"
     ]

@@ -333,7 +333,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Inhalt</h2>
    
   <ul>
-  <li><a href="#wie-der-report-entsteht" id="toc-wie-der-report-entsteht" class="nav-link active" data-scroll-target="#wie-der-report-entsteht">Wie der Report entsteht</a></li>
+  <li><a href="#bedienung" id="toc-bedienung" class="nav-link active" data-scroll-target="#bedienung">Bedienung</a></li>
+  <li><a href="#wie-der-report-entsteht" id="toc-wie-der-report-entsteht" class="nav-link" data-scroll-target="#wie-der-report-entsteht">Wie der Report entsteht</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Andere Formate</h2><ul><li><a href="auswertung.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li></ul></div></nav>
     </div>
@@ -344,7 +345,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Auswertung</h1>
-<p class="subtitle lead">Der interaktive Report</p>
+<p class="subtitle lead">Dashboard und Analyse</p>
 </div>
 
 
@@ -361,14 +362,25 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Der Report ist eine eigene kleine Website mit sechs Seiten: Überblick, Daten, Räume, Umwelt, Phasen und Risiko. Alle Diagramme sind interaktiv — der Mauszeiger zeigt genaue Werte, im Verlauf lässt sich der Raum wählen und ein Zeitraum vergrößern.</p>
-<p><a href="auswertung/index.html" target="_blank">Report in eigenem Tab öffnen</a></p>
-<iframe src="auswertung/index.html" title="Radon-Analyse" loading="lazy" style="width:100%;height:1600px;border:0;border-radius:12px"></iframe>
+<p>Der Report ist eine eigene kleine Website. Die Startseite ist ein <strong>interaktives Dashboard</strong>, das den Datensatz wie ein laufendes Messsystem zeigt; dahinter erklären fünf Seiten (Daten, Räume, Umwelt, Phasen, Risiko), wie die Zahlen entstehen. Am besten in einem eigenen Tab öffnen — das Dashboard nutzt die volle Breite.</p>
+<p><a href="auswertung/index.html" target="_blank">Dashboard in eigenem Tab öffnen</a></p>
+<iframe src="auswertung/index.html" title="Radon-Dashboard" loading="lazy" style="width:100%;height:2600px;border:0;border-radius:12px"></iframe>
+<section id="bedienung" class="level2">
+<h2 class="anchored" data-anchor-id="bedienung">Bedienung</h2>
+<ul>
+<li><strong>Zeitpunkt „jetzt“:</strong> Der Schieberegler wählt, welcher Moment als Gegenwart gilt; alles danach ist ausgeblendet. ▶ spielt die Messung ab, die Knöpfe springen zur letzten Messung, in den Urlaub oder zum KWL-Start.</li>
+<li><strong>Zeitfenster und Raum:</strong> 24 h, 7 Tage, 30 Tage oder alles; ein Klick auf eine Raumkachel wählt den Raum für die Detaildiagramme.</li>
+<li><strong>Status und Hinweise:</strong> Ampel nach 100 und 300 Bq/m³, Hinweise bei erhöhten oder stark steigenden Werten, hohem CO₂ und Datenlücken — jeweils für den gewählten Zeitpunkt.</li>
+<li><strong>Highlights:</strong> die wichtigsten Ergebnisse der Analyse; „Zum Zeitpunkt“ springt an die passende Stelle der Messung.</li>
+<li><strong>Teilen:</strong> Zeitpunkt, Raum und Fenster stehen in der Adresse, z. B. <code>auswertung/index.html#t=2026-08-04T12&amp;raum=Küche&amp;fenster=168</code>.</li>
+</ul>
+</section>
 <section id="wie-der-report-entsteht" class="level2">
 <h2 class="anchored" data-anchor-id="wie-der-report-entsteht">Wie der Report entsteht</h2>
 <ul>
 <li>Das Python-Paket <code>radon_analysis</code> lädt den Export, bereinigt ihn, erkennt die Phasen und rechnet alle Kennzahlen, Tests und Modelle.</li>
-<li>Jede Report-Seite (<code>.qmd</code>) ruft nur Funktionen aus dem Paket auf; Zahlen im Text sind Ausdrücke, die beim Rendern berechnet werden.</li>
+<li>Das Dashboard bekommt die Stundenwerte, Phasen und Highlights als Datenblock; ein kleines JavaScript (<code>dashboard.js</code>) berechnet daraus im Browser den Zustand zum gewählten Zeitpunkt. Ein Server ist nicht nötig.</li>
+<li>Jede Analyseseite (<code>.qmd</code>) ruft nur Funktionen aus dem Paket auf; Zahlen im Text sind Ausdrücke, die beim Rendern berechnet werden.</li>
 <li>Quarto rendert den Report mit der Python-Umgebung der Aufgabe; Ergebnisse werden eingefroren und nur bei Änderungen neu berechnet. Der Website-Build bindet das Ergebnis als <code>auswertung/</code> ein.</li>
 </ul>
 
